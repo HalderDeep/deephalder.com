@@ -106,8 +106,8 @@ body.walking.touch #joy{display:block}
 <div id="top">
   <div class="panel brand"><small class="eyebrow">Welcome to</small><b>Halder's home at Kolkata</b><span>2 BHK · 16th floor · 553 sq ft + balcony</span></div>
   <div class="panel" id="styles" role="group" aria-label="Interior style">
-    <button data-style="scandi" class="on">Light &amp; Simple</button>
-    <button data-style="lux">Modern Luxury</button>
+    <button data-style="scandi">Light &amp; Simple</button>
+    <button data-style="lux" class="on">Modern Luxury</button>
     <button data-style="family">Family Friendly</button>
   </div>
   <div class="panel" id="compass" title="North is toward the balcony, tilted about 12°">
@@ -131,8 +131,8 @@ body.walking.touch #joy{display:block}
   <button class="cta" id="walkBtn">WALK</button>
   <button class="cta" id="tourBtn">TOUR</button>
   <span class="sep"></span>
-  <button id="dayBtn" class="on">Day</button>
-  <button id="eveBtn">Evening</button>
+  <button id="dayBtn">Day</button>
+  <button id="eveBtn" class="on">Evening</button>
   <span class="sep"></span>
   <button id="cutBtn">Cutaway</button>
   <button id="lblBtn" class="on">Labels</button>
@@ -234,7 +234,7 @@ const STYLES={
   tile:{base:'#ebe8e2',grout:'#cdc7bc',w:1,h:1},clad:'tile',cladTile:{base:'#f2f0eb',grout:'#d3cdc2',w:.5,h:.25},
   bedding:[0xf6f3ed,0xdad0bf],bedding1:[0xf6f3ed,0xa8b8a4],curtain:0xe9e0cf,rug:'scandi',round:.05,legs:'taper',
   shade:0xf4ede2,warm:0xffc58c,pot:0xe9e4db,pot2:0xc98d6a,paint:[0xcdd6c7,0xe6d9c6,0xd9e0e6],fridge:'steel',
-  exposure:[0.86,0.95],hemi:[1.05,0.07],env:[0.5,0.1],eve:1.0},
+  exposure:[0.86,1.03],hemi:[1.05,0.16],env:[0.5,0.18],eve:1.4},
  lux:{key:'lux',name:'Modern Luxury',tag:'Walnut · marble · brass · layered lighting',
   wall:0xe3dcd2,ceiling:0xf3efe9,casing:0x30221a,door:0x3d281b,doorEntry:0x22160f,frame:0x2a2a2c,
   floor:{base:'#6a4831',var:8,grain:'#3c2617',seam:'rgba(20,10,5,.5)'},
@@ -245,7 +245,7 @@ const STYLES={
   tile:{base:'#3e3c39',grout:'#2b2927',w:2,h:2},clad:'marble',
   bedding:[0xf1ece3,0x8b7963],bedding1:[0xf1ece3,0x2d4a43],curtain:0xcbbca6,rug:'lux',round:.03,legs:'plinth',
   shade:0xeadcc4,warm:0xffbb70,pot:0x2b2b2c,pot2:0xd8d2c8,paint:[0x2f3f38,0x3a2a22,0x2f3f38],fridge:'black',
-  exposure:[0.84,0.92],hemi:[0.9,0.05],env:[0.46,0.09],eve:1.15},
+  exposure:[0.84,1.0],hemi:[0.9,0.14],env:[0.46,0.16],eve:1.6},
  family:{key:'family',name:'Family Friendly',tag:'Bright colours · rounded edges · play corner',
   wall:0xfdf8ee,ceiling:0xfffdf8,casing:0xffffff,door:0xffffff,doorEntry:0xe9785d,frame:0xf6f6f4,
   floor:{base:'#d5a76a',var:12,grain:'#a37442',seam:'rgba(90,55,20,.32)'},
@@ -257,7 +257,7 @@ const STYLES={
   bedding:[0xffffff,0x8fc3e6],bedding1:[0xfff3d6,0xec7c62],curtain:0xf7e5bf,rug:'family',round:.2,legs:'bun',
   shade:0xfff3dc,warm:0xffcd94,pot:0xec7c62,pot2:0x8fc3e6,paint:[0xbfe4d5,0xf7cdb3,0xc6dcf1],fridge:'cream',
   kid:[0xf1c04f,0xec7c62,0x8fc3e6,0x7cc6a4,0xb79be0],
-  exposure:[0.9,0.98],hemi:[1.1,0.08],env:[0.55,0.12],eve:1.0},
+  exposure:[0.9,1.06],hemi:[1.1,0.17],env:[0.55,0.2],eve:1.4},
 };
 
 /* ------------------------------ procedural textures ------------------------------ */
@@ -1028,7 +1028,7 @@ city.add(pano,panoN,groundDisk,tower,wing,lobby);city.visible=false;
 
 /* ------------------------------ build / rebuild ------------------------------ */
 const clipPlane=new THREE.Plane(new V3(0,-1,0),CUT_Y);
-let curStyle='scandi',cutOn=false,mode='orbit',mix=0,mixTarget=0;
+let curStyle='lux',cutOn=false,mode='orbit',mix=1,mixTarget=1;   // visitors arrive in Modern Luxury, evening
 function disposeTree(o){o.traverse(n=>{if(n.isMesh&&!n.geometry.userData.keep)n.geometry.dispose();if(n.isLight&&n.shadow&&n.shadow.map){n.shadow.map.dispose();}});}
 function buildHome(key){
  if(home){scene.remove(home);disposeTree(home);}
@@ -1186,7 +1186,7 @@ function frame(){const raw=clock.getDelta(),dt=Math.min(raw,.05);
 
 $('loadSub').textContent='Furnishing rooms';
 requestAnimationFrame(()=>{
- buildHome('scandi');renderer.compile(scene,camera);
+ buildHome('lux');renderer.compile(scene,camera);
  renderer.setAnimationLoop(frame);
  setTimeout(()=>{$('load').classList.add('done');onResize();showWelcome();},150);
 });
